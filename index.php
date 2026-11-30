@@ -57,7 +57,7 @@ session_start();
             if ($result && $result->num_rows > 0) {
                 $row = $result->fetch_assoc();
                 
-                // Check if password matches
+                // Check if password is the same as the one registered to that user
                 if ($row['Password'] === $p) {
                     $_SESSION['username'] = $u;
                     header("Location: pages/home.php");
@@ -78,9 +78,6 @@ session_start();
         <p>&copy; <?php echo date("Y"); ?> Book Sanctuary. All rights reserved.</p>
     </footer>
 
-    <script>
-
-    </script>
 </body>
 
 </html>

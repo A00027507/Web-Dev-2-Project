@@ -59,11 +59,11 @@
             </div>
             <div>
                 <label for="telephone">Telephone: </label>
-                <input type="tel" id="telephone" name="telephone" placeholder="Landline number">
+                <input type="number" id="telephone" name="telephone" placeholder="Landline number">
             </div>
             <div>
                 <label for="mobile">Mobile (10 digits): </label>
-                <input type="tel" id="mobile" name="mobile" placeholder="e.g. 0871234567" pattern="[0-9]{10}" required>
+                <input type="number" id="mobile" name="mobile" placeholder="e.g. 0871234567" pattern="[0-9]{10}" required>
             </div>
 
             <div>
@@ -75,7 +75,7 @@
 
         <?php
         include "../connection.php";
-
+        //this checks therse is a value entered on each part of the form and gets all the entered information on the form and putes it into veriables
         if (isset($_POST['username']) && isset($_POST['password']) && isset($_POST['confpassword']) && isset($_POST['firstname']) && isset($_POST['surname']) && isset($_POST['addressline1']) && isset($_POST['addressline2']) && isset($_POST['city']) && isset($_POST['telephone']) && isset($_POST['mobile'])) {
 
             $u = $_POST['username'];
@@ -89,6 +89,7 @@
             $t = $_POST['telephone'];
             $m = $_POST['mobile'];
 
+            //checkes if the password and conform password are the same if so add the info to users database
             if ($p == $cp) {
                 $sql = "INSERT INTO Users (Username, Password, FirstName, Surname, AddressLine1, AddressLine2, City, Telephone, Mobile) VALUES ('$u', '$p', '$n', '$s', '$a', '$aa', '$c', '$t', '$m')";
 
@@ -110,9 +111,6 @@
         <p>&copy; <?php echo date("Y"); ?> Book Sanctuary. All rights reserved.</p>
     </footer>
 
-    <script>
-
-    </script>
 </body>
 
 </html>

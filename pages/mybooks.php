@@ -23,7 +23,7 @@ $currentUser = $_SESSION['username'];
         <h1><a href="home.php">Book Sanctuary</a></h1>
         <nav>
             <ul>
-                <li><span>Logged in as: <strong><?php echo htmlspecialchars($currentUser); ?></strong></span></li>
+                <li>Logged in as: <?php echo htmlspecialchars($currentUser); ?></li>
                 <li><a href="home.php">Home</a></li>
                 <li><a href="mybooks.php">MyBooks</a></li>
                 <li><a href="logout.php">Sign out</a></li>
@@ -40,7 +40,6 @@ $currentUser = $_SESSION['username'];
 
             include "../connection.php";
 
-            $search = isset($_GET['q']) ? trim($_GET['q']) : '';
             $limit = 5;
             $page = isset($_GET['page']) ? (int) $_GET['page'] : 1;
             if ($page < 1) $page = 1;
@@ -89,9 +88,6 @@ $currentUser = $_SESSION['username'];
         <p>&copy; <?php echo date("Y"); ?> Book Sanctuary. All rights reserved.</p>
     </footer>
 
-    <script>
-
-    </script>
 </body>
 
 </html>

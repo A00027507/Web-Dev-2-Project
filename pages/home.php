@@ -23,7 +23,7 @@ $currentUser = $_SESSION['username'];
         <h1><a href="home.php">Book Sanctuary</a></h1>
         <nav>
             <ul>
-                <li><span>Logged in as: <strong><?php echo htmlspecialchars($currentUser); ?></strong></span></li>
+                <li>Logged in as: <?php echo htmlspecialchars($currentUser); ?></li>
                 <li><a href="home.php">Home</a></li>
                 <li><a href="mybooks.php">MyBooks</a></li>
                 <li><a href="logout.php">Sign out</a></li>
@@ -34,10 +34,10 @@ $currentUser = $_SESSION['username'];
     <main>
         <section>
             <h2>Find Your Next Great Read</h2>
-            <p>Search our curated catalogue by title or author to browse and reserve books.</p>
+            <p>Search our curated catalogue by title, author, or category to browse and reserve books.</p>
             <form action="home.php" method="get">
                 <label>
-                    <input type="search" name="q" value="<?php echo isset($_GET['q']) ? htmlspecialchars($_GET['q']) : ''; ?>" placeholder="Search by title or author…">
+                    <input type="search" name="search" value="<?php echo isset($_GET['search']) ? htmlspecialchars($_GET['search']) : ''; ?>" placeholder="Search by title or author…">
                 </label>
                 <button type="submit">Search books</button>
             </form>
@@ -53,7 +53,7 @@ $currentUser = $_SESSION['username'];
 
             include "../connection.php";
 
-            $search = isset($_GET['q']) ? trim($_GET['q']) : '';
+            $search = isset($_GET['search']) ? trim($_GET['search']) : '';
             $limit = 5;
             $page = isset($_GET['page']) ? (int) $_GET['page'] : 1;
             if ($page < 1) $page = 1;
@@ -64,7 +64,7 @@ $currentUser = $_SESSION['username'];
                 $query = "SELECT b.ISBN, b.BookTitle, b.Author, b.Edition, b.Year, b.Reserved, c.CategoryDescription
                 FROM Books b 
                 LEFT JOIN Categories c ON b.CategoryID = c.CategoryID 
-                WHERE b.BookTitle LIKE '%$searchEscaped%' OR b.Author LIKE '%$searchEscaped%'
+                WHERE b.BookTitle LIKE '%$searchEscaped%' OR b.Author LIKE '%$searchEscaped%' OR c.CategoryDescription LIKE '%$searchEscaped%'
                 limit $limit OFFSET $offset";
                 echo "<p>Search results for: <strong>" . htmlspecialchars($search) . "</strong> (<a href='home.php'>Show all</a>)</p>";
             } else {
@@ -110,13 +110,13 @@ $currentUser = $_SESSION['username'];
             }
 
            
-            $queryString = $search !== '' ? '&q=' . urlencode($search) : '';
+            $qString = $search !== '' ? '&search=' . urlencode($search) : '';
 
             if ($page > 1) {
-                echo "<a href='home.php?page=" . ($page - 1) . "$queryString'>Previous page</a> ";
+                echo "<a href='home.php?page=" . ($page - 1) . "$qString'>Previous page</a> ";
             }
             if ($result && $result->num_rows == $limit) {
-                echo "<a href='home.php?page=" . ($page + 1) . "$queryString'>Next page</a>";
+                echo "<a href='home.php?page=" . ($page + 1) . "$qString'>Next page</a>";
             }
 
             $conn->close();
@@ -128,9 +128,7 @@ $currentUser = $_SESSION['username'];
         <p>&copy; <?php echo date("Y"); ?> Book Sanctuary. All rights reserved.</p>
     </footer>
 
-    <script>
-
-    </script>
+   
 </body>
 
 </html>

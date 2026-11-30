@@ -1,7 +1,7 @@
 <?php
 session_start();
 include "../connection.php";
-
+//check if there is a user logged in
 if (!isset($_SESSION['username'])) {
     header("Location: ../index.php");
     exit();
@@ -12,13 +12,17 @@ $message = "";
 $deleted = false;
 $reservation = null;
 
+//this runns when remove is clicked on the page.
 if (isset($_POST["Remove"]) && isset($_POST["ISBN"])) {
 
     $ISBN = $conn->real_escape_string($_POST["ISBN"]);
-
+    //this assigns the deletion of the book to a veriable
     $sql = "DELETE FROM Reservations WHERE ISBN = '$ISBN' AND Username = '$currentUser'";
+    //this sets a veriable to make the book avalable in the books database
     $reserved ="UPDATE Books SET Reserved = 'N' WHERE ISBN = '$ISBN'";
-
+    
+    //this runnes the script in the veriables
+    //if it removes the book from reservations then in books make it avalable
     if ($conn->query($sql)) {
         $conn->query($reserved);
         $message = "BOOK removed successfully!";
@@ -28,7 +32,8 @@ if (isset($_POST["Remove"]) && isset($_POST["ISBN"])) {
     }
 }
 
-
+//this gets the isbn being deleted from the mybooks page and checks if its in the database
+//then sets a veriable to that isbn
 if (!$deleted && isset($_GET["ISBN"])) {
     $ISBN = $conn->real_escape_string($_GET["ISBN"]);
     $sql = "SELECT * FROM Reservations WHERE ISBN = '$ISBN'";
@@ -70,20 +75,8 @@ if ($deleted) {
 <?php
 } elseif (isset($_GET["ISBN"])) {
     echo "<p>Book not found.</p>";
-} else {
-    // Direct access fallback
-?>
-<form method="POST">
-
-    ISBN:
-    <input type="number" name="ISBN" required>
-    <br><br>
-
-    <input type="submit" name="Remove" value="Remove book">
-
-</form>
-<?php
 }
+
 ?>
 
 <br>
