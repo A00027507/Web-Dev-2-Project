@@ -25,6 +25,7 @@ $currentUser = $_SESSION['username'];
             <ul>
                 <li>Logged in as: <?php echo htmlspecialchars($currentUser); ?></li>
                 <li><a href="home.php">Home</a></li>
+                <li><a href="Search.php">Search</a></li>
                 <li><a href="mybooks.php">MyBooks</a></li>
                 <li><a href="logout.php">Sign out</a></li>
             </ul>
@@ -33,14 +34,8 @@ $currentUser = $_SESSION['username'];
 
     <main>
         <section>
-            <h2>Find Your Next Great Read</h2>
-            <p>Search our curated catalogue by title, author, or category to browse and reserve books.</p>
-            <form action="home.php" method="get">
-                <label>
-                    <input type="search" name="search" value="<?php echo isset($_GET['search']) ? htmlspecialchars($_GET['search']) : ''; ?>" placeholder="Search by title or author…">
-                </label>
-                <button type="submit">Search books</button>
-            </form>
+            <h2>Next Great Read</h2>
+            <p>curated catalogue of books to browse and reserve.</p>
         </section>
 
         <section>
@@ -53,31 +48,12 @@ $currentUser = $_SESSION['username'];
             $user = $currentUser;
 
             include "../connection.php";
-            //this is a veriable the holds the search contence from the form
-            $search = isset($_GET['search']) ? trim($_GET['search']) : '';
-            //this is the part of the limit to 5 rows of data a page and the other part is at the bottom
-            $limit = 5;
-            $page = isset($_GET['page']) ? (int) $_GET['page'] : 1;
-            if ($page < 1) $page = 1;
-            $offset = ($page - 1) * $limit;
 
-            //this runns when the user searches something that is not empty and compares it with all the books, catagorys,
-            //and authers and then displays the ones that contain anything from the tables
-            if ($search !== '') {
-                $searchEscaped = $conn->real_escape_string($search);
-                $query = "SELECT b.ISBN, b.BookTitle, b.Author, b.Edition, b.Year, b.Reserved, c.CategoryDescription
-                FROM Books b 
-                LEFT JOIN Categories c ON b.CategoryID = c.CategoryID 
-                WHERE b.BookTitle LIKE '%$searchEscaped%' OR b.Author LIKE '%$searchEscaped%' OR c.CategoryDescription LIKE '%$searchEscaped%'
-                limit $limit OFFSET $offset";
-                echo "<p>Search results for: <strong>" . htmlspecialchars($search) . "</strong> (<a href='home.php'>Show all</a>)</p>";
-            } else {
-                //this runnes when the user enters nothing it displays the full table
+                //tdisplays the full table
                 $query = "SELECT b.ISBN, b.BookTitle, b.Author, b.Edition, b.Year, b.Reserved, c.CategoryDescription 
                 FROM Books b 
-                LEFT JOIN Categories c ON b.CategoryID = c.CategoryID
-                LIMIT $limit OFFSET $offset";
-            }
+                LEFT JOIN Categories c ON b.CategoryID = c.CategoryID";
+            
 
             //this runnes the sql script and puts it in the result veriable
             $result = $conn->query($query);
@@ -113,16 +89,6 @@ $currentUser = $_SESSION['username'];
 
             } else {
                 echo "<p>No books found." . ($search !== '' ? " <a href='home.php'>View all books</a>" : "") . "</p>";
-            }
-
-           //this is the way the data stays filtered after search threw the pages
-            $qString = $search !== '' ? '&search=' . urlencode($search) : '';
-            //this is how to move accross pages and also changes the offset as $page is changing
-            if ($page > 1) {
-                echo "<a href='home.php?page=" . ($page - 1) . "$qString'>Previous page</a> ";
-            }
-            if ($result && $result->num_rows == $limit) {
-                echo "<a href='home.php?page=" . ($page + 1) . "$qString'>Next page</a>";
             }
 
             $conn->close();

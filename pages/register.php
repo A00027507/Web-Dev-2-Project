@@ -59,11 +59,11 @@
             </div>
             <div>
                 <label for="telephone">Telephone: </label>
-                <input type="number" id="telephone" required min = "0"name="telephone" placeholder="Landline number" required>
+                <input type="number" id="telephone" min="0" name="telephone" placeholder="Landline number" required>
             </div>
             <div>
                 <label for="mobile">Mobile (10 digits): </label>
-                <input type="number" id="mobile" required min="0" minlength="10" maxlength="10" name="mobile" placeholder="e.g. 0871234567" required>
+                <input type="tel" id="mobile" name="mobile" minlength="10" maxlength="10" inputmode="numeric" pattern="[0-9]{10}" oninput="this.value = this.value.replace(/[^0-9]/g, '')" title="Mobile number must be 10 digits" placeholder="e.g. 0871234567" required>
             </div>
 
             <div>
@@ -90,8 +90,10 @@
             $m = $_POST['mobile'];
 
             //checkes if the password and conform password are the same if so add the info to users database
-            // Check if password and confirm password match
-            if ($p === $cp) {
+            // Validate mobile is exactly 10 digits
+            if (!preg_match('/^[0-9]{10}$/', $m)) {
+                echo "<p style='color: red; font-weight: bold;'>Mobile number must be numeric and 10 characters.</p>";
+            } elseif ($p === $cp) {
                 //this prevents sql injection
                 $checkStmt = $conn->prepare("SELECT Username FROM Users WHERE Username = ?");
                 $checkStmt->bind_param("s", $u);
