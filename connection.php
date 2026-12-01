@@ -3,7 +3,7 @@
             $servername = 'localhost';
             $username = 'root';
             $passward = '';
-            $database = 'project_database_WD2';
+            $database = 'Library';
 
             $conn = new mysqli($servername, $username, $passward, $database);
 

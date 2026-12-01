@@ -51,12 +51,15 @@ session_start();
             $u = $_POST['username'];
             $p = $_POST['password'];
 
-            $sql = "SELECT * FROM Users WHERE Username = '$u'";
-            $result = $conn->query($sql);
+            //this prevents sql injection
+            $stmt = $conn->prepare("SELECT * FROM Users WHERE Username = ?");
+            $stmt->bind_param("s", $u);
+            $stmt->execute();
+            $result = $stmt->get_result();
 
             if ($result && $result->num_rows > 0) {
                 $row = $result->fetch_assoc();
-                
+
                 // Check if password is the same as the one registered to that user
                 if ($row['Password'] === $p) {
                     $_SESSION['username'] = $u;
@@ -68,7 +71,7 @@ session_start();
             } else {
                 echo "<p style='color: red; font-weight: bold;'>Username does not exist.</p>";
             }
-
+            $stmt->close();
             $conn->close();
         }
         ?>

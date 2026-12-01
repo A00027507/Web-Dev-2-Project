@@ -1,6 +1,6 @@
 <?php
 session_start();
-
+//this just makes it so you have to be loged in to be on the page
 if (!isset($_SESSION['username'])) {
     header("Location: ../index.php");
     exit();
@@ -44,7 +44,8 @@ $currentUser = $_SESSION['username'];
         </section>
 
         <section>
-            <?php if (isset($_GET['error']) && $_GET['error'] === 'already_reserved'): ?>
+            <?php //this puts a message already_reserved if you try resurve a book that is reserved and gets the error from the add_mybook file
+            if (isset($_GET['error']) && $_GET['error'] === 'already_reserved'): ?>
                 <p style="color: red; font-weight: bold;">This book is already reserved!</p>
             <?php endif; ?>
 
@@ -52,13 +53,16 @@ $currentUser = $_SESSION['username'];
             $user = $currentUser;
 
             include "../connection.php";
-
+            //this is a veriable the holds the search contence from the form
             $search = isset($_GET['search']) ? trim($_GET['search']) : '';
+            //this is the part of the limit to 5 rows of data a page and the other part is at the bottom
             $limit = 5;
             $page = isset($_GET['page']) ? (int) $_GET['page'] : 1;
             if ($page < 1) $page = 1;
             $offset = ($page - 1) * $limit;
 
+            //this runns when the user searches something that is not empty and compares it with all the books, catagorys,
+            //and authers and then displays the ones that contain anything from the tables
             if ($search !== '') {
                 $searchEscaped = $conn->real_escape_string($search);
                 $query = "SELECT b.ISBN, b.BookTitle, b.Author, b.Edition, b.Year, b.Reserved, c.CategoryDescription
@@ -68,14 +72,16 @@ $currentUser = $_SESSION['username'];
                 limit $limit OFFSET $offset";
                 echo "<p>Search results for: <strong>" . htmlspecialchars($search) . "</strong> (<a href='home.php'>Show all</a>)</p>";
             } else {
+                //this runnes when the user enters nothing it displays the full table
                 $query = "SELECT b.ISBN, b.BookTitle, b.Author, b.Edition, b.Year, b.Reserved, c.CategoryDescription 
                 FROM Books b 
                 LEFT JOIN Categories c ON b.CategoryID = c.CategoryID
                 LIMIT $limit OFFSET $offset";
             }
 
+            //this runnes the sql script and puts it in the result veriable
             $result = $conn->query($query);
-
+            //this displays all the rows of data from the sql script
             if ($result && $result->num_rows > 0) {
                 echo "<table border='1'>";
                 echo "<thead><tr>";
@@ -109,9 +115,9 @@ $currentUser = $_SESSION['username'];
                 echo "<p>No books found." . ($search !== '' ? " <a href='home.php'>View all books</a>" : "") . "</p>";
             }
 
-           
+           //this is the way the data stays filtered after search threw the pages
             $qString = $search !== '' ? '&search=' . urlencode($search) : '';
-
+            //this is how to move accross pages and also changes the offset as $page is changing
             if ($page > 1) {
                 echo "<a href='home.php?page=" . ($page - 1) . "$qString'>Previous page</a> ";
             }

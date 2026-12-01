@@ -51,7 +51,7 @@
             </div>
             <div>
                 <label for="addressline2">Address Line 2: </label>
-                <input type="text" id="addressline2" name="addressline2" placeholder="Apartment, suite, etc.">
+                <input type="text" id="addressline2" name="addressline2" placeholder="Apartment, suite, etc." required>
             </div>
             <div>
                 <label for="city">City: </label>
@@ -59,11 +59,11 @@
             </div>
             <div>
                 <label for="telephone">Telephone: </label>
-                <input type="number" id="telephone" name="telephone" placeholder="Landline number">
+                <input type="number" id="telephone" required min = "0"name="telephone" placeholder="Landline number" required>
             </div>
             <div>
                 <label for="mobile">Mobile (10 digits): </label>
-                <input type="number" id="mobile" name="mobile" placeholder="e.g. 0871234567" pattern="[0-9]{10}" required>
+                <input type="number" id="mobile" required min="0" minlength="10" maxlength="10" name="mobile" placeholder="e.g. 0871234567" required>
             </div>
 
             <div>
@@ -90,16 +90,33 @@
             $m = $_POST['mobile'];
 
             //checkes if the password and conform password are the same if so add the info to users database
-            if ($p == $cp) {
-                $sql = "INSERT INTO Users (Username, Password, FirstName, Surname, AddressLine1, AddressLine2, City, Telephone, Mobile) VALUES ('$u', '$p', '$n', '$s', '$a', '$aa', '$c', '$t', '$m')";
+            // Check if password and confirm password match
+            if ($p === $cp) {
+                //this prevents sql injection
+                $checkStmt = $conn->prepare("SELECT Username FROM Users WHERE Username = ?");
+                $checkStmt->bind_param("s", $u);
+                $checkStmt->execute();
+                $checkResult = $checkStmt->get_result();
 
-                if ($conn->query($sql) === TRUE) {
-                    echo "<p style='color: green; font-weight: bold;'>New record created successfully</p>";
+                if ($checkResult->num_rows > 0) {
+                    echo "<p style='color: red; font-weight: bold;'>Username already exists. Please choose another.</p>";
                 } else {
-                    echo "<p style='color: red; font-weight: bold;'>Error: " . $sql . "<br>" . $conn->error . "</p>";
+                    //Insert new user safely with a prepared statement
+                    $insertStmt = $conn->prepare("INSERT INTO Users (Username, Password, FirstName, Surname, AddressLine1, AddressLine2, City, Telephone, Mobile) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)");
+                    $insertStmt->bind_param("sssssssss", $u, $p, $n, $s, $a, $aa, $c, $t, $m);
+
+                    if ($insertStmt->execute()) {
+                        echo "<p style='color: green; font-weight: bold;'>New record created successfully</p>";
+                    } else {
+                        echo "<p style='color: red; font-weight: bold;'>Error creating account: " . $insertStmt->error . "</p>";
+                    }
+
+                    $insertStmt->close();
                 }
-            }else{
-                echo "<p style='color: red; font-weight: bold;'>Paswords do not match Error: " . $sql . "<br>" . $conn->error . "</p>";
+
+                $checkStmt->close();
+            } else {
+                echo "<p style='color: red; font-weight: bold;'>Passwords do not match.</p>";
             }
             $conn->close();
         }

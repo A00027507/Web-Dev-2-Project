@@ -20,7 +20,7 @@ if (isset($_POST["Remove"]) && isset($_POST["ISBN"])) {
     $sql = "DELETE FROM Reservations WHERE ISBN = '$ISBN' AND Username = '$currentUser'";
     //this sets a veriable to make the book avalable in the books database
     $reserved ="UPDATE Books SET Reserved = 'N' WHERE ISBN = '$ISBN'";
-    
+
     //this runnes the script in the veriables
     //if it removes the book from reservations then in books make it avalable
     if ($conn->query($sql)) {
@@ -37,9 +37,12 @@ if (isset($_POST["Remove"]) && isset($_POST["ISBN"])) {
 if (!$deleted && isset($_GET["ISBN"])) {
     $ISBN = $conn->real_escape_string($_GET["ISBN"]);
     $sql = "SELECT * FROM Reservations WHERE ISBN = '$ISBN'";
+    $title = "SELECT * FROM Books WHERE ISBN = '$ISBN'";
     $result = $conn->query($sql);
+    $titleresult = $conn->query($title);
     if ($result && $result->num_rows > 0) {
         $reservation = $result->fetch_assoc();
+        $booktitle =  $titleresult->fetch_assoc();
     }
 }
 
@@ -65,7 +68,7 @@ if ($deleted) {
 } elseif ($reservation) {
    
 ?>
-    <p>Do you want to remove book:  <?php echo htmlentities($reservation['ISBN']); ?></p>
+    <p>Do you want to remove book:  <?php echo htmlentities($reservation['ISBN']) . ' - ' . htmlentities($booktitle['BookTitle']);?></p>
 
     <form method="POST">
         <input type="hidden" name="ISBN" value="<?php echo htmlentities($reservation['ISBN']); ?>">
