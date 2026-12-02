@@ -94,7 +94,7 @@
             //checkes if the password and conform password are the same if so add the info to users database
             // Validate mobile is exactly 10 digits
             if (!preg_match('/^[0-9]{10}$/', $m)) {
-                echo "<p style='color: red; font-weight: bold;'>Mobile number must be numeric and 10 characters.</p>";
+                echo "<p style='color: red; font-weight: bold;'>Mobile has to be numeric and 10 digits.</p>";
             } elseif (strlen($p) !== 6) {
                 echo "<p style='color: red;'>Password must be exactly 6 characters.</p>";
             } elseif ($p === $cp) {

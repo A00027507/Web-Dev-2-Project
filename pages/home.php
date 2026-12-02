@@ -23,7 +23,7 @@ $currentUser = $_SESSION['username'];
         <h1><a href="home.php">Book Sanctuary</a></h1>
         <nav>
             <ul>
-                <li>Logged in as: <?php echo htmlspecialchars($currentUser); ?></li>
+                <li>Logged in as: <?php echo htmlentities($currentUser); ?></li>
                 <li><a href="home.php">Home</a></li>
                 <li><a href="search.php">Search</a></li>
                 <li><a href="mybooks.php">MyBooks</a></li>
