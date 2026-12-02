@@ -1,0 +1,214 @@
+/* Book Sanctuary — shared, responsive visual system */
+:root {
+    color-scheme: light;
+    --ink: #183348;
+    --ink-soft: #405564;
+    --teal: #2f7068;
+    --teal-dark: #245951;
+    --paper: #f5f2e9;
+    --white: #fffefa;
+    --line: #dce3df;
+    --sage: #e8f0eb;
+    --terracotta: #a9573f;
+    --error: #9a3f35;
+    --success: #246548;
+    --shadow: 0 16px 42px rgba(24, 51, 72, .08);
+    --radius: 18px;
+}
+
+* { box-sizing: border-box; }
+
+html { min-height: 100%; }
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Avenir Next", Avenir, "Segoe UI", sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+a { color: var(--teal-dark); text-underline-offset: .18em; }
+a:hover { color: var(--terracotta); }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+    outline: 3px solid #d89c65;
+    outline-offset: 3px;
+}
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: .8rem max(5vw, 1.25rem);
+    background: var(--ink);
+    color: var(--white);
+}
+
+header h1 { margin: 0; font-size: 1.22rem; letter-spacing: .035em; }
+header h1 a { color: var(--white); text-decoration: none; }
+header h1 a::before { content: "✦"; margin-right: .55rem; color: #d9b789; }
+
+nav ul {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: .35rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+nav li { color: #d4dfdf; font-size: .9rem; }
+nav li:first-child:not(:has(a)) { padding: .5rem .75rem; color: #d4dfdf; }
+nav a {
+    display: block;
+    padding: .52rem .8rem;
+    border-radius: 999px;
+    color: #f7f5ed;
+    text-decoration: none;
+}
+nav a:hover, nav a:focus-visible { background: rgba(255,255,255,.12); color: #fff; }
+
+main {
+    width: min(1120px, calc(100% - 2.5rem));
+    margin: 2.5rem auto 3rem;
+    flex: 1;
+}
+
+main > h1, main > h2, main > section > h1, main > section > h2 {
+    margin: 0 0 .4rem;
+    color: var(--ink);
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 500;
+    line-height: 1.2;
+}
+main > h1, main > section > h1 { font-size: clamp(2rem, 5vw, 3rem); }
+main > h2, main > section > h2 { font-size: clamp(1.7rem, 4vw, 2.5rem); }
+main > p, main > section > p { color: var(--ink-soft); }
+
+main > section {
+    margin: 1.25rem 0;
+    padding: clamp(1.2rem, 3.4vw, 2rem);
+    overflow-x: auto;
+    border: 1px solid rgba(24, 51, 72, .07);
+    border-radius: var(--radius);
+    background: var(--white);
+    box-shadow: var(--shadow);
+}
+
+main > section:first-child h2 { color: var(--teal-dark); }
+main > section:first-child > p { margin: .35rem 0 0; }
+
+form {
+    display: grid;
+    gap: 1rem;
+    max-width: 580px;
+    margin: 1.25rem 0 .5rem;
+}
+
+form > div { display: grid; gap: .35rem; }
+label { color: var(--ink); font-size: .93rem; font-weight: 650; }
+input, select {
+    width: 100%;
+    min-height: 46px;
+    padding: .68rem .82rem;
+    border: 1px solid #c8d3d0;
+    border-radius: 10px;
+    background: #fff;
+    color: var(--ink);
+    font: inherit;
+}
+input::placeholder { color: #77868c; }
+
+button, input[type="submit"] {
+    width: fit-content;
+    min-height: 46px;
+    padding: .68rem 1.2rem;
+    border: 0;
+    border-radius: 999px;
+    background: var(--teal);
+    color: #fff;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 700;
+    transition: background .15s ease, transform .15s ease;
+}
+button:hover, input[type="submit"]:hover { background: var(--teal-dark); transform: translateY(-1px); }
+form a { align-self: center; }
+
+main > form {
+    max-width: 560px;
+    margin: 1.5rem 0;
+    padding: clamp(1.2rem, 3.4vw, 2rem);
+    border: 1px solid rgba(24, 51, 72, .07);
+    border-radius: var(--radius);
+    background: var(--white);
+    box-shadow: var(--shadow);
+}
+
+/* Search controls sit side-by-side when there is room and stack on phones. */
+main > section form:has(input[type="search"]) {
+    max-width: none;
+    grid-template-columns: minmax(210px, 1.5fr) minmax(180px, 1fr) auto;
+    align-items: end;
+}
+main > section form:has(input[type="search"]) label { display: grid; gap: .35rem; }
+
+table {
+    width: 100%;
+    min-width: 700px;
+    margin: 1.25rem 0 .65rem;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: 12px;
+    background: var(--white);
+    font-size: .92rem;
+}
+th, td { padding: .78rem .85rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+th { background: var(--sage); color: var(--ink); font-size: .82rem; letter-spacing: .025em; }
+tbody tr:last-child td { border-bottom: 0; }
+tbody tr:nth-child(even) { background: #fbfcf9; }
+td a { font-weight: 700; }
+
+main > section > p[style], main > p[style] { padding: .75rem 1rem; border-radius: 10px; background: #f9ece8; color: var(--error) !important; }
+main p:has(+ form) { max-width: 760px; }
+.notice { margin: 1rem 0; padding: .75rem 1rem; border-radius: 10px; }
+.notice-error { background: #f9ece8; color: var(--error); }
+.notice-success { background: #e8f2eb; color: var(--success); }
+
+footer {
+    padding: 1.2rem 1.25rem;
+    border-top: 1px solid rgba(24, 51, 72, .1);
+    background: #ebe8de;
+    color: #53636b;
+    text-align: center;
+    font-size: .86rem;
+}
+footer p { margin: 0; }
+
+@media (max-width: 760px) {
+    header { align-items: flex-start; flex-direction: column; gap: .45rem; padding: 1rem 1.25rem; }
+    nav { width: 100%; }
+    nav ul { justify-content: flex-start; flex-wrap: wrap; gap: .15rem; }
+    nav li:first-child:not(:has(a)) { padding-left: .55rem; }
+    main { width: min(100% - 1.25rem, 680px); margin: 1.35rem auto 2rem; }
+    main > section { margin: .85rem 0; }
+    main > section form:has(input[type="search"]) { grid-template-columns: 1fr; }
+    main > section form:has(input[type="search"]) button { width: 100%; }
+}
+
+@media (max-width: 420px) {
+    body { font-size: 15px; }
+    header h1 { font-size: 1.1rem; }
+    nav a { padding: .45rem .62rem; font-size: .86rem; }
+    main { width: calc(100% - 1rem); }
+    main > section, main > form { padding: 1rem; border-radius: 14px; }
+    button, input[type="submit"] { width: 100%; }
+}
