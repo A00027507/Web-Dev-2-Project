@@ -23,7 +23,7 @@ if (isset($_POST["Remove"]) && isset($_POST["ISBN"])) {
 
     //this runnes the script in the veriables
     //if it removes the book from reservations then in books make it avalable
-    if ($conn->query($sql)) {
+    if ($conn->query($sql) && $conn->affected_rows > 0) {
         $conn->query($reserved);
         $message = "BOOK removed successfully!";
         $deleted = true;
@@ -51,10 +51,24 @@ if (!$deleted && isset($_GET["ISBN"])) {
 <!DOCTYPE html>
 <html>
 <head>
-    <title>remove book</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Remove book - Book Sanctuary</title>
 </head>
 
 <body>
+    <header>
+        <h1><a href="home.php">Book Sanctuary</a></h1>
+        <nav>
+            <ul>
+                <li>Logged in as: <?php echo htmlspecialchars($currentUser); ?></li>
+                <li><a href="home.php">Home</a></li>
+                <li><a href="search.php">Search</a></li>
+                <li><a href="mybooks.php">MyBooks</a></li>
+                <li><a href="logout.php">Sign out</a></li>
+            </ul>
+        </nav>
+    </header>
 
 <h1>remove book</h1>
 
@@ -85,6 +99,10 @@ if ($deleted) {
 <br>
 
 <a href="mybooks.php">Back to My Books</a> | <a href="home.php">Back to Home</a>
+
+ <footer>
+        <p>&copy; <?php echo date("Y"); ?> Book Sanctuary. All rights reserved.</p>
+    </footer>
 
 </body>
 </html>

@@ -25,7 +25,7 @@ $currentUser = $_SESSION['username'];
             <ul>
                 <li>Logged in as: <?php echo htmlspecialchars($currentUser); ?></li>
                 <li><a href="home.php">Home</a></li>
-                <li><a href="Search.php">Search</a></li>
+                <li><a href="search.php">Search</a></li>
                 <li><a href="mybooks.php">MyBooks</a></li>
                 <li><a href="logout.php">Sign out</a></li>
             </ul>
@@ -68,7 +68,6 @@ $currentUser = $_SESSION['username'];
                 echo "<th>Year</th>";
                 echo "<th>Category</th>";
                 echo "<th>Reserved</th>";
-                echo "<th>ADD to MyBooks</th>";
                 echo "</tr></thead>";
                 echo "<tbody>";
 
@@ -81,14 +80,13 @@ $currentUser = $_SESSION['username'];
                     echo "<td>" . htmlentities($row['Year']) . "</td>";
                     echo "<td>" . htmlentities($row['CategoryDescription'] ?? '') . "</td>";
                     echo "<td>" . htmlentities($row['Reserved']) . "</td>";
-                    echo ("<td>" . '<a href="add_mybook.php?ISBN=' . htmlentities($row["ISBN"]) . '">Reserve</a> ' . "</td>");
                     echo "</tr>";
                 }
 
                 echo "</tbody></table>";
 
             } else {
-                echo "<p>No books found." . ($search !== '' ? " <a href='home.php'>View all books</a>" : "") . "</p>";
+                echo "<p>No books found. <a href='home.php'>View all books</a></p>";
             }
 
             $conn->close();

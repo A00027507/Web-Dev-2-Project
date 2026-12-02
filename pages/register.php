@@ -63,7 +63,9 @@
             </div>
             <div>
                 <label for="mobile">Mobile (10 digits): </label>
-                <input type="tel" id="mobile" name="mobile" minlength="10" maxlength="10" inputmode="numeric" pattern="[0-9]{10}" oninput="this.value = this.value.replace(/[^0-9]/g, '')" title="Mobile number must be 10 digits" placeholder="e.g. 0871234567" required>
+                <input type="tel" id="mobile" name="mobile" minlength="10" maxlength="10" inputmode="numeric"
+                    pattern="[0-9]{10}" oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+                    title="Mobile number must be 10 digits" placeholder="e.g. 0871234567" required>
             </div>
 
             <div>
@@ -93,6 +95,8 @@
             // Validate mobile is exactly 10 digits
             if (!preg_match('/^[0-9]{10}$/', $m)) {
                 echo "<p style='color: red; font-weight: bold;'>Mobile number must be numeric and 10 characters.</p>";
+            } elseif (strlen($p) !== 6) {
+                echo "<p style='color: red;'>Password must be exactly 6 characters.</p>";
             } elseif ($p === $cp) {
                 //this prevents sql injection
                 $checkStmt = $conn->prepare("SELECT Username FROM Users WHERE Username = ?");

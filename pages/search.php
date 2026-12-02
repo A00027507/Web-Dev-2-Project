@@ -25,7 +25,7 @@ if ($catResult) {
 
 
 <!DOCTYPE html>
-<html lang="en"></html>
+<html lang="en">
 
 <head>
     <meta charset="UTF-8">
@@ -40,7 +40,7 @@ if ($catResult) {
             <ul>
                 <li>Logged in as: <?php echo htmlspecialchars($currentUser); ?></li>
                 <li><a href="home.php">Home</a></li>
-                <li><a href="Search.php">Search</a></li>
+                <li><a href="search.php">Search</a></li>
                 <li><a href="mybooks.php">MyBooks</a></li>
                 <li><a href="logout.php">Sign out</a></li>
             </ul>
@@ -52,7 +52,8 @@ if ($catResult) {
             <h2>Search for books</h2>
             <form action="search.php" method="get">
                 <label>
-                    <input type="search" name="search" value="<?php echo htmlspecialchars($search); ?>" placeholder="Search by title or author…">
+                    <input type="search" name="search" value="<?php echo htmlspecialchars($search); ?>"
+                        placeholder="Search by title or author…">
                 </label>
                 <label>
                     Category:
@@ -80,10 +81,11 @@ if ($catResult) {
             //this is the part of the limit to 5 rows of data a page and the other part is at the bottom
             $limit = 5;
             $page = isset($_GET['page']) ? (int) $_GET['page'] : 1;
-            if ($page < 1) $page = 1;
+            if ($page < 1)
+                $page = 1;
             $offset = ($page - 1) * $limit;
 
-            //filter by book title or author, and/or selected category
+            //filter by book title or author, and/or category
             $conditions = [];
             if ($search !== '') {
                 $searchEscaped = $conn->real_escape_string($search);
@@ -132,7 +134,11 @@ if ($catResult) {
                     echo "<td>" . htmlentities($row['Year']) . "</td>";
                     echo "<td>" . htmlentities($row['CategoryDescription'] ?? '') . "</td>";
                     echo "<td>" . htmlentities($row['Reserved']) . "</td>";
-                    echo ("<td>" . '<a href="add_mybook.php?ISBN=' . htmlentities($row["ISBN"]) . '">Reserve</a> ' . "</td>");
+                    if ($row['Reserved'] == 'N') {
+                        echo ("<td>" . '<a href="add_mybook.php?ISBN=' . htmlentities($row["ISBN"]) . '">Reserve</a> ' . "</td>");
+                    } else {
+                        echo "<td>Already Reserved</td>";
+                    }
                     echo "</tr>";
                 }
 
@@ -167,8 +173,7 @@ if ($catResult) {
         <p>&copy; <?php echo date("Y"); ?> Book Sanctuary. All rights reserved.</p>
     </footer>
 
-   
+
 </body>
 
 </html>
-

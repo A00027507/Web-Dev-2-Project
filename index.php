@@ -1,6 +1,36 @@
 <?php
 session_start();
 
+include "connection.php";
+
+        if (isset($_POST['username']) && isset($_POST['password'])) {
+            $u = $_POST['username'];
+            $p = $_POST['password'];
+
+            //this prevents sql injection
+            $stmt = $conn->prepare("SELECT * FROM Users WHERE Username = ?");
+            $stmt->bind_param("s", $u);
+            $stmt->execute();
+            $result = $stmt->get_result();
+
+            if ($result && $result->num_rows > 0) {
+                $row = $result->fetch_assoc();
+
+                // Check if password is the same as the one registered to that user
+                if ($row['Password'] === $p) {
+                    $_SESSION['username'] = $u;
+                    header("Location: pages/home.php");
+                    exit();
+                } else {
+                    echo "<p style='color: red; font-weight: bold;'>Incorrect password.</p>";
+                }
+            } else {
+                echo "<p style='color: red; font-weight: bold;'>Username does not exist.</p>";
+            }
+            $stmt->close();
+            $conn->close();
+        }
+
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -43,38 +73,6 @@ session_start();
 
             <p>Don't have an account yet? <a href="pages/register.php">Register here</a></p>
         </form>
-
-        <?php
-        include "connection.php";
-
-        if (isset($_POST['username']) && isset($_POST['password'])) {
-            $u = $_POST['username'];
-            $p = $_POST['password'];
-
-            //this prevents sql injection
-            $stmt = $conn->prepare("SELECT * FROM Users WHERE Username = ?");
-            $stmt->bind_param("s", $u);
-            $stmt->execute();
-            $result = $stmt->get_result();
-
-            if ($result && $result->num_rows > 0) {
-                $row = $result->fetch_assoc();
-
-                // Check if password is the same as the one registered to that user
-                if ($row['Password'] === $p) {
-                    $_SESSION['username'] = $u;
-                    header("Location: pages/home.php");
-                    exit();
-                } else {
-                    echo "<p style='color: red; font-weight: bold;'>Incorrect password.</p>";
-                }
-            } else {
-                echo "<p style='color: red; font-weight: bold;'>Username does not exist.</p>";
-            }
-            $stmt->close();
-            $conn->close();
-        }
-        ?>
     </main>
 
     <footer>
